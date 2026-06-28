@@ -1,0 +1,104 @@
+<template>
+    <div class={containerClass}>
+
+        <!-- Chart Header -->
+        <template if:true={title}>
+            <div class="chart-header">
+                <h2 class="chart-title">{title}</h2>
+                <template if:true={hasActiveFilter}>
+                    <button
+                        class="clear-filter-btn"
+                        type="button"
+                        onclick={handleClearFilter}
+                        aria-label="Clear active filter"
+                    >
+                        <lightning-icon
+                            icon-name="utility:close"
+                            size="xx-small"
+                            aria-hidden="true"
+                        ></lightning-icon>
+                        Clear filter
+                    </button>
+                </template>
+            </div>
+        </template>
+
+        <!-- Chart Body -->
+        <template if:true={hasData}>
+            <div
+                class="chart-body"
+                role="img"
+                aria-label={ariaLabel}
+            >
+                <template for:each={chartItems} for:item="item">
+                    <div key={item.id} class="bar-row">
+
+                        <!-- Row Label -->
+                        <div class="label-cell" title={item.label}>
+                            <span class="label-text">{item.label}</span>
+                        </div>
+
+                        <!-- Bar Track + Fill -->
+                        <div class="track-cell">
+                            <div class="bar-track">
+                                <div
+                                    class={item.barClass}
+                                    data-id={item.id}
+                                    data-label={item.label}
+                                    data-value={item.value}
+                                    role="button"
+                                    tabindex="0"
+                                    aria-label={item.ariaLabel}
+                                    aria-pressed={item.isSelectedStr}
+                                    onclick={handleBarClick}
+                                    onkeydown={handleKeyDown}
+                                >
+                                    <!-- Value label inside bar (wide bars) -->
+                                    <template if:true={item.showInside}>
+                                        <span class="value-label value-label--inside" aria-hidden="true">
+                                            {item.formattedValue}
+                                        </span>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <!-- Value label outside bar (narrow bars) -->
+                            <template if:false={item.showInside}>
+                                <span class="value-label value-label--outside" aria-hidden="true">
+                                    {item.formattedValue}
+                                </span>
+                            </template>
+                        </div>
+
+                    </div>
+                </template>
+            </div>
+
+            <!-- Optional Legend -->
+            <template if:true={showLegend}>
+                <ul class="chart-legend" role="list">
+                    <template for:each={chartItems} for:item="item">
+                        <li key={item.id} class="legend-item" role="listitem">
+                            <span class="legend-swatch" style={item.swatchStyle} aria-hidden="true"></span>
+                            <span class="legend-label">{item.label}</span>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </template>
+
+        <!-- Empty State -->
+        <template if:false={hasData}>
+            <div class="empty-state" role="status" aria-live="polite">
+                <lightning-icon
+                    icon-name="utility:chart"
+                    size="large"
+                    class="empty-icon"
+                    aria-hidden="true"
+                ></lightning-icon>
+                <p class="empty-text">{emptyMessage}</p>
+            </div>
+        </template>
+
+    </div>
+</template>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Horizontal Bar Chart</masterLabel>
+    <description>Reusable horizontal bar chart with animated entry, value labels, and click-to-filter event for dashboards.</description>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__Tab</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage">
+            <property
+                name="title"
+                type="String"
+                label="Chart Title"
+                description="Displayed above the chart."
+            />
+            <property
+                name="emptyMessage"
+                type="String"
+                label="Empty State Message"
+                default="No data to display"
+                description="Message shown when no data is provided."
+            />
+            <property
+                name="showLegend"
+                type="Boolean"
+                label="Show Legend"
+                default="false"
+                description="Display a color legend below the chart."
+            />
+            <property
+                name="valuePrefix"
+                type="String"
+                label="Value Prefix"
+                description="Text prepended to each value label, e.g. $"
+            />
+            <property
+                name="valueSuffix"
+                type="String"
+                label="Value Suffix"
+                description="Text appended to each value label, e.g. %"
+            />
+            <property
+                name="animationDurationMs"
+                type="Integer"
+                label="Animation Duration (ms)"
+                default="800"
+                description="Duration of the bar entry animation in milliseconds."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

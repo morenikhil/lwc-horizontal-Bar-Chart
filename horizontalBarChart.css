@@ -1,0 +1,234 @@
+/* ─── Container ──────────────────────────────────────────────────────────── */
+
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lwc-spacingSmall, 0.75rem);
+    padding: var(--lwc-spacingMedium, 1rem);
+    font-family: var(--lwc-fontFamily, 'Salesforce Sans', Arial, sans-serif);
+    background: var(--lwc-colorBackgroundAlt, #ffffff);
+    border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+    box-sizing: border-box;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.chart-title {
+    margin: 0;
+    font-size: var(--lwc-fontSize5, 1rem);
+    font-weight: var(--lwc-fontWeightBold, 700);
+    color: var(--lwc-colorTextDefault, #181818);
+    line-height: 1.4;
+}
+
+.clear-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.6rem;
+    font-size: var(--lwc-fontSize1, 0.7rem);
+    font-weight: var(--lwc-fontWeightBold, 700);
+    color: var(--lwc-colorTextLink, #0176d3);
+    background: transparent;
+    border: 1px solid var(--lwc-colorBorder, #dddbda);
+    border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.clear-filter-btn:hover {
+    background: var(--lwc-colorBackgroundButtonDefaultHover, #f3f3f3);
+    border-color: var(--lwc-colorBorderButtonBrand, #0176d3);
+}
+
+.clear-filter-btn:focus-visible {
+    outline: 2px solid var(--lwc-colorBorderFocus, #0176d3);
+    outline-offset: 2px;
+}
+
+/* ─── Chart Body ─────────────────────────────────────────────────────────── */
+
+.chart-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lwc-spacingXSmall, 0.5rem);
+}
+
+/* ─── Bar Row ────────────────────────────────────────────────────────────── */
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+}
+
+.label-cell {
+    flex-shrink: 0;
+    width: 28%;
+    min-width: 6rem;
+    max-width: 12rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.label-text {
+    font-size: var(--lwc-fontSize2, 0.75rem);
+    color: var(--lwc-colorTextLabel, #444444);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+    max-width: 100%;
+    text-align: right;
+}
+
+/* ─── Track ──────────────────────────────────────────────────────────────── */
+
+.track-cell {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.bar-track {
+    flex: 1;
+    height: 2rem;
+    background-color: var(--lwc-colorBackground, #f3f3f3);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ─── Bar Fill ───────────────────────────────────────────────────────────── */
+
+.bar-fill {
+    height: 100%;
+    width: 0; /* JS animates this to the target % */
+    display: flex;
+    align-items: center;
+    border-radius: 0 0.25rem 0.25rem 0;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.bar-fill:hover {
+    filter: brightness(1.12);
+}
+
+.bar-fill:focus-visible {
+    outline: 2px solid var(--lwc-colorBorderFocus, #0176d3);
+    outline-offset: 2px;
+    border-radius: 0 0.25rem 0.25rem 0;
+}
+
+/* Selected: ring + slightly brighter */
+.bar-fill.bar--selected {
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+    filter: brightness(1.08);
+}
+
+/* Filtered-out bars fade */
+.bar-fill.bar--filtered {
+    opacity: 0.28;
+    filter: grayscale(0.4);
+}
+
+.has-filter .bar-fill:not(.bar--selected):not(.bar--filtered):hover {
+    opacity: 1;
+}
+
+/* ─── Value Labels ───────────────────────────────────────────────────────── */
+
+.value-label {
+    font-size: var(--lwc-fontSize1, 0.7rem);
+    font-weight: var(--lwc-fontWeightBold, 700);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+}
+
+.value-label--inside {
+    color: #ffffff;
+    padding: 0 0.45rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.value-label--outside {
+    flex-shrink: 0;
+    color: var(--lwc-colorTextDefault, #181818);
+}
+
+/* ─── Legend ─────────────────────────────────────────────────────────────── */
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    list-style: none;
+    margin: 0;
+    padding: var(--lwc-spacingXSmall, 0.5rem) 0 0;
+    border-top: 1px solid var(--lwc-colorBorder, #dddbda);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.legend-swatch {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-label {
+    font-size: var(--lwc-fontSize1, 0.7rem);
+    color: var(--lwc-colorTextLabel, #444444);
+}
+
+/* ─── Empty State ────────────────────────────────────────────────────────── */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem 1rem;
+    color: var(--lwc-colorTextWeak, #706e6b);
+}
+
+.empty-text {
+    margin: 0;
+    font-size: var(--lwc-fontSize2, 0.75rem);
+    text-align: center;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+    .label-cell {
+        width: 35%;
+        min-width: 5rem;
+    }
+}
