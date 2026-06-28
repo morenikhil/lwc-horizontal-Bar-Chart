@@ -83,38 +83,7 @@ force-app/
 
 ## Component Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│  Parent Component / Lightning Page                          │
-│                                                             │
-│   data[ ]  selectedId  colorPalette  title  …              │
-│     │           │            │         │                    │
-│     ▼           ▼            ▼         ▼                    │
-│  ┌─────────────────────────────────────────────────────┐    │
-│  │          horizontalBarChart LWC                     │    │
-│  │                                                     │    │
-│  │  @api setters → validate + _resetAnimation()        │    │
-│  │                                                     │    │
-│  │  get chartItems()  ←  _data, _selectedId,          │    │
-│  │                        _colorPalette, _maxValue     │    │
-│  │                                                     │    │
-│  │  renderedCallback → _applyBarWidths()               │    │
-│  │    └─ rAF × 2 → CSS width transition               │    │
-│  │                                                     │    │
-│  │  handleBarClick → toggle _selectedId               │    │
-│  │    └─ dispatch  barclick ──────────────────────────┼──▶ │
-│  │  handleClearFilter                                  │    │
-│  │    └─ dispatch  clearfilter ───────────────────────┼──▶ │
-│  │                                                     │    │
-│  │  Template renders:                                  │    │
-│  │    chart-header  (title + clear-filter-btn)         │    │
-│  │    bar-row × N  (label | track › bar-fill)          │    │
-│  │    value-label  (inside or outside bar)             │    │
-│  │    chart-legend  (optional)                         │    │
-│  │    empty-state   (when data = [])                   │    │
-│  └─────────────────────────────────────────────────────┘    │
-└─────────────────────────────────────────────────────────────┘
-```
+<img width="4500" height="5100" alt="Horizontal BarChart Architecture" src="https://github.com/user-attachments/assets/9cebb14d-af15-4c31-98f5-daa26a424eb8" />
 
 ---
 
